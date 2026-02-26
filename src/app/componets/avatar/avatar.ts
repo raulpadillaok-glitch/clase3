@@ -1,30 +1,31 @@
 import { Component, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
+import {CommonModule} from '@angular/common';
+
 @Component({
   selector: 'app-avatar',
   standalone: true,
-  imports: [RouterOutlet, Avatar],
+  imports: [CommonModule],
   templateUrl: './avatar.html',
   styleUrl: './avatar.scss',
 })
-export class Avatar {
-colorFondo = signal<string>('#3498ab');
-tamano = signal<number>(150);
-tieneLentes = signal<boolean>(false);  
-tipoExpresion = signal<number>(1);
-cambiarColor(event: Event){ 
-const imput= event.target as HTMLInputElement;
-this.colorFondo.set(imput.value);
-}
-cambiarTamano(event: Event){
-const imput= event.target as HTMLInputElement;
-this.tamano.set(Number(imput.value));
-}
-toggleLentes(){
-this.tieneLentes.update(flag => !flag);
-}
-toggleExpresion(){
-this.tipoExpresion.update(value => value === 1 ? 2 : 1);
-}
+export class AvatarComponent {
+ colorFondo = signal<string>('#3498db');
+ tamano = signal<number>(150);
+ tieneLentes = signal<boolean>(false);
+ tipoExpresion = signal<number>(1);
+
+  cambiarColor(event: Event){
+    const input = event.target as HTMLInputElement;
+    this.colorFondo.set(input.value);
+  }
+ cambiarTamano(event: Event){
+   const input = event.target as HTMLInputElement;
+   this.tamano.set(parseInt(input.value));
+ }
+ toggleLentes(){
+    this.tieneLentes.update(flag => !flag);
+ }
+ setExpresion(tipo: number){
+    this.tipoExpresion.set(tipo);
+ }
 }
